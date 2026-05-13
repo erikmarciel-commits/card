@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 03</title>
+</head>
+<body>
+    <label for="inp_cidade">Cidade</label>
+    <input type="text" id="inp_cidade" placeholder="Digite sua cidade">
+
+    <button onclick="mostrar_cidade()">Clicar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function mostrar_cidade() {
+            let cidade = document.getElementById("inp_cidade").value;
+            document.getElementById("resultado").textContent = `Sua cidade é ${cidade}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style/estilo.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-container">
+            <h2>Formulário de Cadastro</h2>
+            <form id="form_cadastro">
+                <label for="inp_nome">Nome:</label>
+                <input type="text" id="inp_nome" placeholder="Digite seu nome">
+
+                <label for="inp_cidade">Cidade:</label>
+                <input type="text" id="inp_cidade" placeholder="Digite sua cidade">
+
+                <label for="inp_idade">Idade:</label>
+                <input type="number" id="inp_idade" placeholder="Digite sua idade">
+
+                <label for="inp_curso">Curso:</label>
+                <input type="text" id="inp_curso" placeholder="Digite seu curso">
+
+                <button type="submit">Cadastrar</button>
+            </form>
+            <div id="mensagem"></div>
+        </div>
+
+        <div class="cadastros-container">
+            <h2>Cadastros</h2>
+            <div id="lista_cadastros">
+               
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        const form = document.getElementById("form_cadastro");
+        const mensagem = document.getElementById("mensagem");
+        const lista = document.getElementById("lista_cadastros");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+
+           
+            const nome = document.getElementById("inp_nome").value.trim();
+            const cidade = document.getElementById("inp_cidade").value.trim();
+            const idade = document.getElementById("inp_idade").value.trim();
+            const curso = document.getElementById("inp_curso").value.trim();
+
+            
+            if (!nome || !cidade || !idade || !curso) {
+                mensagem.textContent = "Por favor, preencha todos os campos!";
+                return;
+            } else {
+                mensagem.textContent = "";
+            }
+
+           
+            const cadastroItem = document.createElement("div");
+            cadastroItem.classList.add("cadastro-item");
+            cadastroItem.innerHTML = `
+                <strong>Nome:</strong> ${nome} <br>
+                <strong>Cidade:</strong> ${cidade} <br>
+                <strong>Idade:</strong> ${idade} <br>
+                <strong>Curso:</strong> ${curso}
+            `;
+
+           
+            lista.appendChild(cadastroItem);
+
+            
+            form.reset();
+        });
+    </script>
+</body>
+</html>

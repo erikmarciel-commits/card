@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 04</title>
+</head>
+<body>
+
+    <label for="inp_Nome">Nome</label>
+    <input type="text" id="inp_Nome" placeholder="Digite seu Nome">
+
+    <label for="inp_Nome">Sobrenome</label>
+    <input type="text" id="inp_Sobrenome" placeholder="Digite seu Sobrenome">
+
+    <br>
+    <br>
+
+    <button onclick="mostrar_Nome()">Clicar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function mostrar_Nome() {
+            let Nome = document.getElementById("inp_Nome").value;
+            let Sobrenome = document.getElementById("inp_Sobrenome").value;
+            document.getElementById("resultado").textContent = `Seu Nome Completo ${Nome} ${Sobrenome}`;
+        }
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
